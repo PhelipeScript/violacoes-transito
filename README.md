@@ -21,7 +21,27 @@ traffic-system/
 ## 🚀 Como Executar
 
 ### Pré-requisitos
-- SWI-Prolog instalado (`sudo apt install swi-prolog` no Ubuntu)
+
+#### Linux (Ubuntu/Debian)
+```bash
+sudo apt install swi-prolog
+```
+
+#### Windows
+1. Baixe o instalador em: https://www.swi-prolog.org/download/stable
+2. Execute o instalador e siga as instruções
+3. Marque a opção "Add swipl to PATH" durante a instalação
+4. Reinicie o terminal após a instalação
+
+#### macOS
+```bash
+brew install swi-prolog
+```
+
+### Verificar Instalação
+```bash
+swipl --version
+```
 
 ### Execução
 
