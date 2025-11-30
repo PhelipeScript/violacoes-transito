@@ -1,0 +1,94 @@
+% =========================
+% CATEGORIAS DE VEÍCULOS
+% =========================
+categoria(veiculo).
+categoria(privado).
+categoria(frete).
+categoria(transporte_publico).
+categoria(emergencia).
+categoria(taxi).
+
+% Herança de categorias
+herda(privado, veiculo).
+herda(frete, veiculo).
+herda(transporte_publico, veiculo).
+herda(emergencia, veiculo).
+herda(taxi, veiculo).
+
+% =========================
+% VEÍCULOS
+% =========================
+veiculo(v1, carro, privado).
+veiculo(v2, moto, privado).
+veiculo(v3, onibus, transporte_publico).
+veiculo(v4, ambulancia, emergencia).
+veiculo(v5, caminhonete, frete).
+veiculo(v6, sedan, taxi).
+
+% =========================
+% ESTADOS OPERACIONAIS
+% =========================
+estado(v4, sirene_ligada(sim)).
+estado(v4, emergencia_declarada(sim)).
+estado(v1, sirene_ligada(nao)).
+estado(v1, emergencia_declarada(nao)).
+estado(v6, taximetro_ligado(sim)).
+
+% =========================
+% SEGMENTOS VIÁRIOS
+% =========================
+segmento(s1).
+segmento(s2).
+segmento(s3).
+segmento(s4).
+
+% Limites básicos de velocidade (km/h)
+limite_basico(s1, 60).
+limite_basico(s2, 60).
+limite_basico(s3, 50).
+limite_basico(s4, 40).
+
+% =========================
+% ZONAS ESPECIAIS
+% =========================
+% Zona escolar (redução de limite por horário)
+zona_escolar(s1, hora(7, 0), hora(19, 0), limite(40)).
+
+% Faixa exclusiva de ônibus
+faixa_onibus(s2, hora(17, 0), hora(20, 0), politica(permissao_taxi, nao)).
+
+% Proibição de estacionamento
+proibido_estacionar(s3, hora(8, 0), hora(18, 0)).
+
+% Sinal vermelho com fiscalização
+sinal_vermelho(s4).
+
+% =========================
+% PARÂMETROS DE SEGURANÇA
+% =========================
+% Emergência pode exceder até 30% do limite
+margem_emergencia_velocidade(0.30).
+
+% Velocidade máxima segura para cruzar sinal vermelho
+velocidade_cruzamento_segura(40).
+
+% Autorização especial de carga/descarga
+autorizacao_carga_descarga(v5, s3, hora(9, 0), hora(11, 0)).
+
+% =========================
+% EVENTOS (medidos/observados)
+% evento(Id, Veiculo, Local, DataHora, TipoLeitura)
+% DataHora = data_hora(data(Ano, Mes, Dia), t(Hora, Minuto))
+% =========================
+% Eventos em dias úteis (segunda a sexta)
+evento(e1, v1, s1, data_hora(data(2025, 11, 24), t(8, 30)), velocidade(72)).    % segunda-feira
+evento(e2, v2, s2, data_hora(data(2025, 11, 25), t(17, 30)), faixa_onibus).     % terça-feira
+evento(e3, v4, s4, data_hora(data(2025, 11, 26), t(2, 10)), cruzamento(vermelho, 32)). % quarta-feira
+evento(e4, v5, s3, data_hora(data(2025, 11, 27), t(10, 0)), estacionado).       % quinta-feira
+evento(e5, v6, s2, data_hora(data(2025, 11, 28), t(18, 15)), faixa_onibus).     % sexta-feira
+evento(e6, v1, s1, data_hora(data(2025, 11, 24), t(21, 10)), velocidade(58)).   % segunda-feira
+
+% Eventos em fim de semana (regras diferentes!)
+evento(e7, v1, s1, data_hora(data(2025, 11, 29), t(8, 30)), velocidade(52)).    % sábado - zona escolar INATIVA
+evento(e8, v2, s2, data_hora(data(2025, 11, 30), t(17, 30)), faixa_onibus).     % domingo - faixa ônibus INATIVA
+evento(e9, v5, s3, data_hora(data(2025, 11, 29), t(10, 0)), estacionado).       % sábado - estacionamento PERMITIDO
